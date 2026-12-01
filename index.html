@@ -112,18 +112,14 @@
     <!-- TOAST / ALERTA GLOBAL -->
     <div id="alerta-global" class="hidden fixed bottom-5 right-4 left-4 sm:left-auto sm:max-w-md z-50 rounded-xl p-4 text-sm font-semibold border shadow-2xl transition-all"></div>
 
-    <!-- ========================================================= -->
-    <!-- 0. TELA DE CARREGAMENTO (EVITA TELA PRETA)                -->
-    <!-- ========================================================= -->
+    <!-- 0. TELA DE CARREGAMENTO -->
     <section id="tela-carregando" class="hidden max-w-md mx-auto mt-14 glass rounded-2xl p-8 text-center space-y-4">
       <div class="w-12 h-12 rounded-full border-4 border-slate-700 border-t-amber-400 animate-spin mx-auto"></div>
       <h2 class="text-base font-extrabold text-white">Conectando ao Terminal PF11...</h2>
       <p id="carregando-detalhe" class="text-xs text-slate-400">Validando sessão e sincronizando dados do turno.</p>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- 0B. TELA DE DIAGNÓSTICO DE ERRO (FIXA, NÃO SOME SOZINHA)  -->
-    <!-- ========================================================= -->
+    <!-- 0B. TELA DE DIAGNÓSTICO DE ERRO -->
     <section id="tela-erro-sistema" class="hidden max-w-xl mx-auto mt-10 glass rounded-2xl p-6 sm:p-7 border-red-500/50 space-y-4">
       <div class="flex items-start gap-3">
         <div class="w-11 h-11 rounded-xl bg-red-500/20 border border-red-500/40 flex items-center justify-center text-xl shrink-0">⚠️</div>
@@ -147,19 +143,16 @@
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- 1. TELA DE AUTENTICAÇÃO (LOGIN / CADASTRO)                -->
-    <!-- ========================================================= -->
+    <!-- 1. TELA DE AUTENTICAÇÃO -->
     <section id="tela-auth" class="max-w-md mx-auto mt-6 sm:mt-10 glass rounded-2xl p-6 sm:p-7 space-y-6">
       <div class="text-center space-y-1.5">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-          🚔 Turno Noturno • 21h às 23h (Janela 20h50–23h15)
+          🚔 Turno Noturno • 21h às 23h (Teto 2h25 p/ Cupons)
         </span>
         <h2 class="text-xl font-extrabold text-white pt-1">Acesso ao Portal Tático</h2>
         <p class="text-xs text-slate-400">Registre seu turno, acumule cupons proporcionais e concorra ao prêmio.</p>
       </div>
 
-      <!-- ERRO FIXO DENTRO DO FORMULÁRIO (NÃO SOME RÁPIDO) -->
       <div id="auth-erro-fixo" class="hidden rounded-xl p-3.5 bg-red-950/80 border border-red-500/50 text-xs text-red-200 font-semibold leading-relaxed"></div>
 
       <div class="flex border-b border-slate-800">
@@ -171,7 +164,6 @@
         </button>
       </div>
 
-      <!-- FORM LOGIN -->
       <form id="form-login" onsubmit="window.fazerLogin(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Login ou E-mail Funcional</label>
@@ -188,7 +180,6 @@
         </button>
       </form>
 
-      <!-- FORM CADASTRO -->
       <form id="form-cadastro" onsubmit="window.fazerCadastro(event)" class="hidden space-y-3.5">
         <div>
           <label class="block text-xs font-semibold uppercase text-slate-400 mb-1">Nick no Jogo (Exato)</label>
@@ -230,9 +221,7 @@
       </form>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- 2. TELA AGUARDANDO APROVAÇÃO                              -->
-    <!-- ========================================================= -->
+    <!-- 2. TELA AGUARDANDO APROVAÇÃO -->
     <section id="tela-pendente" class="hidden max-w-lg mx-auto mt-10 glass rounded-2xl p-8 text-center space-y-4">
       <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center mx-auto text-3xl">
         ⏳
@@ -244,9 +233,7 @@
       <p class="text-xs text-slate-400">Assim que o Delegado aprovar, esta página será liberada automaticamente.</p>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- 3. PAINEL PRINCIPAL LOGADO                                -->
-    <!-- ========================================================= -->
+    <!-- 3. PAINEL PRINCIPAL LOGADO -->
     <section id="tela-sistema" class="hidden space-y-6">
 
       <!-- BARRA DO PERFIL & NAVEGAÇÃO -->
@@ -314,8 +301,8 @@
           <div id="box-entrar-servico" class="space-y-4">
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div class="glass-soft rounded-xl p-3">
-                <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Janela Válida</span>
-                <strong class="text-sm font-mono text-amber-400">20:50 – 23:15</strong>
+                <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Limite p/ Cupons</span>
+                <strong class="text-sm font-mono text-amber-400">2h 25m (145m)</strong>
               </div>
               <div class="glass-soft rounded-xl p-3">
                 <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Mínimo Diário</span>
@@ -343,14 +330,18 @@
                 <span id="ativo-inicio" class="text-xs font-mono text-slate-300"></span>
               </div>
 
-              <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="grid grid-cols-3 gap-2.5 pt-1">
                 <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
-                  <span class="text-[10px] uppercase text-slate-400 block">Tempo Válido Atual</span>
-                  <strong id="ativo-tempo-live" class="text-xl font-mono font-extrabold text-white">00m</strong>
+                  <span class="text-[10px] uppercase text-slate-400 block">Trabalhado</span>
+                  <strong id="ativo-trabalhado-live" class="text-lg sm:text-xl font-mono font-extrabold text-white">0m</strong>
+                </div>
+                <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
+                  <span class="text-[10px] uppercase text-slate-400 block">P/ Cupons (Teto 2h25)</span>
+                  <strong id="ativo-tempo-live" class="text-lg sm:text-xl font-mono font-extrabold text-emerald-400">0m</strong>
                 </div>
                 <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-3">
                   <span class="text-[10px] uppercase text-slate-400 block">Projeção do Dia</span>
-                  <strong id="ativo-pontos-live" class="text-xl font-mono font-extrabold text-amber-400">0,00 pts</strong>
+                  <strong id="ativo-pontos-live" class="text-lg sm:text-xl font-mono font-extrabold text-amber-400">0,00 pts</strong>
                 </div>
               </div>
               <p id="ativo-aviso-minimo" class="text-[11px] text-amber-300/90"></p>
@@ -423,11 +414,11 @@
           <div class="glass rounded-2xl p-5 space-y-3">
             <h3 class="text-xs font-extrabold uppercase tracking-wider text-white">📜 Regras do Turno &amp; Sorteio</h3>
             <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
-              <li class="flex gap-2"><span class="text-amber-400 font-bold">•</span> <span><strong>Janela válida:</strong> das <strong>20h50 às 23h15</strong> (10 min antes e 15 min depois contam para os cupons).</span></li>
+              <li class="flex gap-2"><span class="text-amber-400 font-bold">•</span> <span><strong>Limite para cupons:</strong> até <strong>2h 25m (145 min)</strong> por turno (máx. <strong>12,08 pts</strong>). Após isso, suas horas trabalhadas continuam contando normalmente no histórico.</span></li>
               <li class="flex gap-2"><span class="text-amber-400 font-bold">•</span> <span><strong>Mesmo dia + mínimo:</strong> precisa abrir e fechar no mesmo dia com pelo menos <strong>45 minutos</strong> válidos.</span></li>
-              <li class="flex gap-2"><span class="text-amber-400 font-bold">•</span> <span><strong>Cálculo proporcional:</strong> <strong>1 cupom a cada 12 minutos</strong> (sem teto diário), com frações acumuladas entre os dias.</span></li>
+              <li class="flex gap-2"><span class="text-amber-400 font-bold">•</span> <span><strong>Cálculo proporcional:</strong> <strong>1 cupom a cada 12 minutos</strong>, com frações acumuladas entre os dias.</span></li>
               <li class="flex gap-2"><span class="text-amber-400 font-bold">•</span> <span><strong>CRM (Carregamentos):</strong> participação comprovada rende <strong>+3 cupons</strong> enviados direto no seu login pelo Delegado.</span></li>
-              <li class="flex gap-2"><span class="text-red-400 font-bold">•</span> <span><strong>Antifraude:</strong> divergência entre o print sem farda e a hora de saída resulta na <strong>invalidação</strong> dos cupons do dia.</span></li>
+              <li class="flex gap-2"><span class="text-red-400 font-bold">•</span> <span><strong>Antifraude:</strong> divergência entre o print sem farda e a hora de saída resulta na <strong>invalidação</strong> de cupons ou do dia pelo Delegado.</span></li>
             </ul>
           </div>
 
@@ -456,7 +447,7 @@
           <div class="glass rounded-2xl p-4 sm:p-5">
             <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Cupons de CRM / Bônus</span>
             <p id="kpi-meus-crm" class="text-3xl font-mono font-black text-amber-400 mt-1">0</p>
-            <span class="text-[11px] text-slate-400">Emitidos pelo Delegado</span>
+            <span id="kpi-meus-invalidados-ind" class="text-[11px] text-slate-400">Emitidos pelo Delegado</span>
           </div>
           <div class="glass rounded-2xl p-4 sm:p-5">
             <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Saldo Fracionado</span>
@@ -478,8 +469,8 @@
         <div class="glass rounded-2xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <h3 class="text-sm font-extrabold text-white uppercase tracking-wider">🎟️ Meus Bilhetes Ativos na Urna</h3>
-              <p class="text-xs text-slate-400">Cada código abaixo representa 1 bilhete válido concorrendo no sorteio.</p>
+              <h3 class="text-sm font-extrabold text-white uppercase tracking-wider">🎟️ Meus Bilhetes Gerados</h3>
+              <p class="text-xs text-slate-400">Somente bilhetes com status <strong>VÁLIDO</strong> concorrem na urna do sorteio.</p>
             </div>
             <span id="badge-contagem-bilhetes" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
               0 bilhetes válidos
@@ -491,7 +482,7 @@
         <div class="glass rounded-2xl p-5 space-y-4">
           <div class="border-b border-slate-800 pb-3">
             <h3 class="text-sm font-extrabold text-white uppercase tracking-wider">📋 Histórico dos Meus Turnos</h3>
-            <p class="text-xs text-slate-400">Acompanhe seus horários, minutos válidos, pontos gerados e status de auditoria.</p>
+            <p class="text-xs text-slate-400">Acompanhe suas horas trabalhadas, tempo computado para cupons (teto 2h25) e status de auditoria.</p>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
@@ -499,7 +490,7 @@
                 <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
                   <th class="py-3 px-2">Data</th>
                   <th class="py-3 px-2">Entrada / Saída (BRT)</th>
-                  <th class="py-3 px-2">Tempo Válido</th>
+                  <th class="py-3 px-2">Trabalhado / Cupom</th>
                   <th class="py-3 px-2">Pontos</th>
                   <th class="py-3 px-2">Status</th>
                   <th class="py-3 px-2 text-right">Print</th>
@@ -662,6 +653,9 @@
           <button onclick="window.mudarAbaAdmin('auditoria')" id="adm-tab-auditoria" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer">
             🔍 Auditoria &amp; Prints
           </button>
+          <button onclick="window.mudarAbaAdmin('cupons')" id="adm-tab-cupons" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer">
+            🎟️ Gerenciar Cupons
+          </button>
           <button onclick="window.mudarAbaAdmin('crm')" id="adm-tab-crm" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer">
             📦 Emitir Cupons (CRM)
           </button>
@@ -673,11 +667,12 @@
           </button>
         </div>
 
+        <!-- SUB-ABA 1: AUDITORIA DE PRINTS -->
         <div id="adm-box-auditoria" class="glass rounded-2xl p-5 space-y-4">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h3 class="text-base font-extrabold text-white">Conferência de Prints (Sala de Uniforme)</h3>
-              <p class="text-xs text-slate-400">Todos os turnos elegíveis nascem <strong>Válidos</strong>. Invalide qualquer dia em que o print não bata com a saída.</p>
+              <p class="text-xs text-slate-400">Todos os turnos elegíveis nascem <strong>Válidos</strong> (teto de 2h 25m para cupons). Invalide o dia inteiro aqui ou cupons específicos em <strong>Gerenciar Cupons</strong>.</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <input type="text" id="filtro-busca-auditoria" oninput="window.renderizarAuditoria()" placeholder="Buscar agente ou data..."
@@ -699,7 +694,7 @@
                 <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
                   <th class="py-3 px-2">Agente</th>
                   <th class="py-3 px-2">Data / Horários (BRT)</th>
-                  <th class="py-3 px-2">Válido</th>
+                  <th class="py-3 px-2">Trabalhado / Cupom</th>
                   <th class="py-3 px-2">Pontos</th>
                   <th class="py-3 px-2">Print Saída</th>
                   <th class="py-3 px-2">Status</th>
@@ -711,6 +706,83 @@
           </div>
         </div>
 
+        <!-- SUB-ABA 2: GERENCIAR CUPONS INDIVIDUAIS OU EM MASSA -->
+        <div id="adm-box-cupons" class="hidden glass rounded-2xl p-5 space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-3 border-b border-slate-800 pb-4">
+            <div>
+              <h3 class="text-base font-extrabold text-amber-400">🎟️ Gestão Individual &amp; Seletiva de Cupons</h3>
+              <p class="text-xs text-slate-400">Visualize todos os cupons gerados dos agentes e invalide <strong>um, alguns selecionados ou todos</strong> à sua escolha.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <select id="filtro-agente-cupons-adm" onchange="window.renderizarGestaoCuponsAdmin()"
+                class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-400">
+                <option value="TODOS">Todos os Agentes</option>
+              </select>
+              <select id="filtro-status-cupons-adm" onchange="window.renderizarGestaoCuponsAdmin()"
+                class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs">
+                <option value="TODOS">Todos os Status</option>
+                <option value="VALIDO">Somente Válidos</option>
+                <option value="INVALIDADO">Somente Invalidados</option>
+              </select>
+              <input type="text" id="filtro-busca-cupons-adm" oninput="window.renderizarGestaoCuponsAdmin()" placeholder="Buscar código ou motivo..."
+                class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <!-- BARRA DE AÇÕES EM LOTE / MOTIVO -->
+          <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-3">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+              <div class="lg:col-span-5">
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Motivo da Invalidação (opcional)</label>
+                <input type="text" id="input-motivo-inv-cupom" placeholder="Ex: Ajuste do Delegado / Irregularidade parcial"
+                  class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-red-400" />
+              </div>
+              <div class="lg:col-span-7 flex flex-wrap gap-2 lg:justify-end pt-1 lg:pt-4">
+                <button type="button" id="btn-inv-selecionados" onclick="window.invalidarSelecionados()" disabled
+                  class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-xs transition cursor-pointer">
+                  ❌ Invalidar Selecionados (<span id="count-cupons-selecionados">0</span>)
+                </button>
+                <button type="button" id="btn-rev-selecionados" onclick="window.revalidarSelecionados()" disabled
+                  class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-xs transition cursor-pointer">
+                  ✅ Revalidar Selecionados
+                </button>
+                <button type="button" onclick="window.invalidarTodosFiltrados()"
+                  class="px-3.5 py-2 rounded-xl bg-red-950/90 hover:bg-red-900 text-red-200 border border-red-500/40 font-extrabold text-xs transition cursor-pointer">
+                  ⛔ Invalidar TODOS da Lista
+                </button>
+                <button type="button" onclick="window.revalidarTodosFiltrados()"
+                  class="px-3.5 py-2 rounded-xl bg-emerald-950/90 hover:bg-emerald-900 text-emerald-200 border border-emerald-500/40 font-extrabold text-xs transition cursor-pointer">
+                  ♻️ Revalidar TODOS da Lista
+                </button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 border-t border-slate-800/80 pt-2">
+              <span id="resumo-filtro-cupons">0 cupons encontrados</span>
+              <span>Marque as caixas para escolher quantos cupons quiser invalidar ou clique direto no botão de cada linha.</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto max-h-[520px] overflow-y-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="sticky top-0 bg-slate-950/95 z-10">
+                <tr class="border-b border-slate-800 text-slate-400 uppercase text-[11px]">
+                  <th class="py-3 px-2 w-8">
+                    <input type="checkbox" id="check-todos-cupons" onchange="window.alternarTodosCuponsVisiveis(this.checked)" class="w-4 h-4 accent-amber-500 rounded cursor-pointer" />
+                  </th>
+                  <th class="py-3 px-2">Código</th>
+                  <th class="py-3 px-2">Agente</th>
+                  <th class="py-3 px-2">Origem / Motivo</th>
+                  <th class="py-3 px-2">Data</th>
+                  <th class="py-3 px-2">Status</th>
+                  <th class="py-3 px-2 text-right">Ação Individual</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-cupons-admin" class="divide-y divide-slate-800/60"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUB-ABA 3: EMITIR CUPONS CRM -->
         <div id="adm-box-crm" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-5 glass rounded-2xl p-5 space-y-4">
             <div class="border-b border-slate-800 pb-3">
@@ -778,6 +850,7 @@
           </div>
         </div>
 
+        <!-- SUB-ABA 4: CONFIGURAÇÕES & TESTES -->
         <div id="adm-box-config" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div class="lg:col-span-7 glass rounded-2xl p-5 sm:p-6 space-y-5">
             <div class="border-b border-slate-800 pb-3">
@@ -827,7 +900,7 @@
               <div class="flex items-center justify-between gap-2">
                 <div>
                   <span class="text-xs font-bold text-white block">Liberar Ponto Fora do Horário</span>
-                  <span class="text-[11px] text-slate-400">Permite abrir e fechar ponto agora (sem trava das 20h50–23h15).</span>
+                  <span class="text-[11px] text-slate-400">Permite abrir e fechar ponto agora (mantendo o teto de 2h 25m para cupons).</span>
                 </div>
                 <button type="button" id="btn-toggle-modo-teste" onclick="window.alternarModoTeste()"
                   class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer bg-slate-800 text-slate-300">
@@ -838,7 +911,7 @@
 
             <div class="space-y-3">
               <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Simular Turno Fechado (Teste Rápido)</h4>
-              <p class="text-[11px] text-slate-400">Cria um turno concluído de teste na sua conta para testar frações acumuladas, cupons e auditoria imediatamente.</p>
+              <p class="text-[11px] text-slate-400">Cria um turno concluído de teste na sua conta para testar frações acumuladas, teto de 2h25 e cupons.</p>
               <div class="grid grid-cols-2 gap-2">
                 <button type="button" onclick="window.simularTurnoTeste(45)" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition cursor-pointer">
                   +45 min (3,75 pts)
@@ -849,14 +922,15 @@
                 <button type="button" onclick="window.simularTurnoTeste(120)" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white transition cursor-pointer">
                   +120 min (10 pts)
                 </button>
-                <button type="button" onclick="window.simularTurnoTeste(145)" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-amber-300 transition cursor-pointer">
-                  +145 min (12,08 pts)
+                <button type="button" onclick="window.simularTurnoTeste(180)" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-amber-300 transition cursor-pointer">
+                  +3h (Teto 2h25)
                 </button>
               </div>
             </div>
           </div>
         </div>
 
+        <!-- SUB-ABA 5: EFETIVO -->
         <div id="adm-box-efetivo" class="hidden glass rounded-2xl p-5 space-y-4">
           <div class="border-b border-slate-800 pb-3">
             <h3 class="text-base font-extrabold text-white">Efetivo do Turno 21h–23h</h3>
@@ -957,16 +1031,19 @@
     const LOGIN_MASTER_PASS = "PF11@2026";
     const EMAIL_MESTRE_LEGADO = "georgemarciojr@gmail.com";
 
-    const JANELA_INICIO_MIN = 20 * 60 + 50;
-    const JANELA_FIM_MIN = 23 * 60 + 15;
-    const MINIMO_DIARIO_MIN = 45;
-    const MINUTOS_POR_CUPOM = 12;
+    const JANELA_INICIO_MIN = 20 * 60 + 50; // 20:50 BRT
+    const JANELA_FIM_MIN = 23 * 60 + 15;    // 23:15 BRT
+    const MINIMO_DIARIO_MIN = 45;           // Mínimo 45 min
+    const MAX_MINUTOS_CUPOM = 145;          // LIMITE MÁXIMO DE 2h 25m (145 min) PARA GERAÇÃO DE CUPONS
+    const MINUTOS_POR_CUPOM = 12;           // 10 cupons / 120 min = 1 cupom a cada 12 min
 
     let usuarioAtual = null;
     let perfilAtual = null;
     let todosUsuarios = [];
     let todosPontos = [];
     let todosBonusCRM = [];
+    let mapaCuponsInvalidados = {}; // codigo -> { codigo, uid, nick, motivo, por, em }
+    let cuponsSelecionados = new Set();
     let pontoAtivo = null;
     let printComprimidoAtual = null;
     let pontoModalAtualId = null;
@@ -983,7 +1060,8 @@
 
     let estadoUrna = {
       porUsuario: {},
-      urnaValida: [],
+      todosBilhetes: [], // Todos os bilhetes gerados (VALIDO e INVALIDADO individualmente)
+      urnaValida: [],    // Apenas bilhetes VÁLIDOS que entram no sorteio
       totalCupons: 0
     };
 
@@ -992,8 +1070,9 @@
     let unsubPontos = null;
     let unsubBonus = null;
     let unsubConfig = null;
+    let unsubCuponsInv = null;
 
-    // CONTROLADOR ÚNICO DE TELAS (IMPEDE TELA PRETA)
+    // CONTROLADOR ÚNICO DE TELAS
     function mostrarTela(nome) {
       const telas = {
         auth: "tela-auth",
@@ -1071,34 +1150,54 @@
       };
     }
 
+    // CALCULA TEMPO TOTAL TRABALHADO (CONTÍNUO) E TEMPO PARA CUPONS (LIMITADO A 2h 25m = 145 min)
     function calcularMinutosValidosNoTurno(inicioMs, fimMs, ignorarJanela = false) {
       const pIni = obterPartesBrasilia(new Date(inicioMs));
       const pFim = obterPartesBrasilia(new Date(fimMs));
+      const minutosTrabalhados = Math.max(0, Math.floor((fimMs - inicioMs) / 60000));
 
       if (pIni.dataIso !== pFim.dataIso) {
-        return { mesmoDia: false, minutosValidos: 0, motivoInelegivel: "Turno não finalizado no mesmo dia" };
-      }
-
-      if (ignorarJanela) {
-        const minBruto = Math.max(0, Math.floor((fimMs - inicioMs) / 60000));
         return {
-          mesmoDia: true,
-          minutosValidos: minBruto,
-          motivoInelegivel: minBruto < MINIMO_DIARIO_MIN ? `Tempo mínimo de ${MINIMO_DIARIO_MIN} min não atingido (${minBruto} min)` : null
+          mesmoDia: false,
+          minutosTrabalhados,
+          minutosValidos: 0,
+          atingiuTeto: false,
+          motivoInelegivel: "Turno não finalizado no mesmo dia"
         };
       }
 
-      const winStartMs = Date.parse(`${pIni.dataIso}T20:50:00-03:00`);
-      const winEndMs = Date.parse(`${pIni.dataIso}T23:15:00-03:00`);
-      const effStart = Math.max(inicioMs, winStartMs);
-      const effEnd = Math.min(fimMs, winEndMs);
+      let minutosNaJanela = 0;
+      if (ignorarJanela) {
+        minutosNaJanela = minutosTrabalhados;
+      } else {
+        const winStartMs = Date.parse(`${pIni.dataIso}T20:50:00-03:00`);
+        const winEndMs = Date.parse(`${pIni.dataIso}T23:15:00-03:00`);
+        const effStart = Math.max(inicioMs, winStartMs);
+        const effEnd = Math.min(fimMs, winEndMs);
+        minutosNaJanela = Math.max(0, Math.floor((effEnd - effStart) / 60000));
+      }
 
-      const minutosValidos = Math.max(0, Math.floor((effEnd - effStart) / 60000));
+      // Garante estritamente o limite de 2h 25m (145 min) para geração de cupons
+      const minutosValidos = Math.min(MAX_MINUTOS_CUPOM, minutosNaJanela);
+      const atingiuTeto = minutosTrabalhados > MAX_MINUTOS_CUPOM || minutosNaJanela >= MAX_MINUTOS_CUPOM;
+
       return {
         mesmoDia: true,
+        minutosTrabalhados,
         minutosValidos,
+        atingiuTeto,
         motivoInelegivel: minutosValidos < MINIMO_DIARIO_MIN ? `Tempo mínimo de ${MINIMO_DIARIO_MIN} min não atingido (${minutosValidos} min)` : null
       };
+    }
+
+    function obterDadosTempoRegistro(p) {
+      const minTrab = p.minutosTrabalhados != null
+        ? Math.floor(p.minutosTrabalhados)
+        : (p.inicioMs && p.fimMs ? Math.max(0, Math.floor((p.fimMs - p.inicioMs) / 60000)) : Math.floor(p.minutosValidos || 0));
+      const minCupom = Math.min(MAX_MINUTOS_CUPOM, Math.floor(p.minutosValidos || 0));
+      const elegivel = p.mesmoDia === true && minCupom >= MINIMO_DIARIO_MIN;
+      const pts = elegivel ? Number(((minCupom / 120) * 10).toFixed(4)) : 0;
+      return { minTrab, minCupom, pts, extrapolou: minTrab > MAX_MINUTOS_CUPOM };
     }
 
     function formatarMinutos(mins) {
@@ -1140,9 +1239,10 @@
       );
     }
 
-    // MOTOR DETERMINÍSTICO DE CUPONS & FRAÇÕES ACUMULADAS
+    // MOTOR DETERMINÍSTICO DE CUPONS (RESPEITANDO TETO DE 145 MIN + INVALIDAÇÕES INDIVIDUAIS)
     function recalcularUrnaCompleta() {
       const porUsuario = {};
+      const todosBilhetes = [];
       const urnaValida = [];
 
       todosUsuarios.forEach(u => {
@@ -1153,6 +1253,7 @@
           minValidos: 0,
           cuponsTurno: 0,
           cuponsCRM: 0,
+          cuponsInvalidados: 0,
           totalCupons: 0,
           restoMinutos: 0,
           fracao: 0,
@@ -1169,6 +1270,7 @@
             minValidos: 0,
             cuponsTurno: 0,
             cuponsCRM: 0,
+            cuponsInvalidados: 0,
             totalCupons: 0,
             restoMinutos: 0,
             fracao: 0,
@@ -1178,6 +1280,30 @@
         return porUsuario[uid];
       };
 
+      const registrarBilhete = (reg, bilheteBase) => {
+        const regInv = mapaCuponsInvalidados[bilheteBase.codigo];
+        const invalidado = Boolean(regInv);
+        const bilhete = {
+          ...bilheteBase,
+          status: invalidado ? "INVALIDADO" : "VALIDO",
+          motivoInvalidacao: invalidado ? (regInv.motivo || "Invalidado pelo Delegado") : "",
+          invalidadoPor: invalidado ? (regInv.por || "Delegado") : ""
+        };
+
+        reg.bilhetes.push(bilhete);
+        todosBilhetes.push(bilhete);
+
+        if (invalidado) {
+          reg.cuponsInvalidados++;
+        } else {
+          if (bilhete.tipo === "CRM") reg.cuponsCRM++;
+          else reg.cuponsTurno++;
+          reg.totalCupons++;
+          urnaValida.push(bilhete);
+        }
+      };
+
+      // 1. TURNOS VÁLIDOS (COM TETO OBRIGATÓRIO DE 145 MIN = 2h 25m POR TURNO)
       const pontosValidosOrdenados = todosPontos
         .filter(p => p.statusPonto === "fechado" && p.statusValidacao === "validado" && p.mesmoDia === true && (p.minutosValidos || 0) >= MINIMO_DIARIO_MIN)
         .sort((a, b) => (a.inicioMs || 0) - (b.inicioMs || 0));
@@ -1188,7 +1314,8 @@
       pontosValidosOrdenados.forEach(p => {
         const reg = garantirUsuario(p.uid, p.nick);
         const tagUid = String(p.uid || "AGNT").slice(0, 4).toUpperCase();
-        const mins = Math.floor(p.minutosValidos || 0);
+        // Aplica teto de 145 min (2h 25m) inclusive em registros antigos já salvos
+        const mins = Math.min(MAX_MINUTOS_CUPOM, Math.floor(p.minutosValidos || 0));
 
         reg.minValidos += mins;
         saldoMinPorUid[p.uid] = (saldoMinPorUid[p.uid] || 0) + mins;
@@ -1197,20 +1324,15 @@
           saldoMinPorUid[p.uid] -= MINUTOS_POR_CUPOM;
           seqTurnoPorUid[p.uid] = (seqTurnoPorUid[p.uid] || 0) + 1;
           const codigo = `PT-${tagUid}-${String(seqTurnoPorUid[p.uid]).padStart(3, "0")}`;
-          const bilhete = {
+          registrarBilhete(reg, {
             codigo,
             uid: p.uid,
             nick: reg.nick,
             tipo: "TURNO",
-            motivo: `Tempo de Turno (${p.dataBr || ""} • ${mins} min)`,
+            motivo: `Tempo de Turno (${p.dataBr || ""} • ${formatarMinutos(mins)})`,
             data: p.fimFormatado || p.dataBr || "",
-            origemId: p.id,
-            status: "VALIDO"
-          };
-          reg.cuponsTurno++;
-          reg.totalCupons++;
-          reg.bilhetes.push(bilhete);
-          urnaValida.push(bilhete);
+            origemId: p.id
+          });
         }
       });
 
@@ -1220,6 +1342,7 @@
         porUsuario[uid].fracao = resto / MINUTOS_POR_CUPOM;
       });
 
+      // 2. CUPONS DE CRM / BÔNUS VÁLIDOS
       const bonusValidosOrdenados = todosBonusCRM
         .filter(b => b.status === "validado" && (b.quantidade || 0) > 0)
         .sort((a, b) => (a.criadoEm || 0) - (b.criadoEm || 0));
@@ -1234,25 +1357,27 @@
         for (let i = 0; i < qtd; i++) {
           seqCrmPorUid[b.uid] = (seqCrmPorUid[b.uid] || 0) + 1;
           const codigo = `CRM-${tagUid}-${String(seqCrmPorUid[b.uid]).padStart(3, "0")}`;
-          const bilhete = {
+          registrarBilhete(reg, {
             codigo,
             uid: b.uid,
             nick: reg.nick,
             tipo: "CRM",
             motivo: b.motivo || "Participação em CRM",
             data: b.dataFormatada || "",
-            origemId: b.id,
-            status: "VALIDO"
-          };
-          reg.cuponsCRM++;
-          reg.totalCupons++;
-          reg.bilhetes.push(bilhete);
-          urnaValida.push(bilhete);
+            origemId: b.id
+          });
         }
       });
 
+      // Limpa seleções que não existem mais
+      const codigosExistentes = new Set(todosBilhetes.map(b => b.codigo));
+      for (const cod of Array.from(cuponsSelecionados)) {
+        if (!codigosExistentes.has(cod)) cuponsSelecionados.delete(cod);
+      }
+
       estadoUrna = {
         porUsuario,
+        todosBilhetes,
         urnaValida,
         totalCupons: urnaValida.length
       };
@@ -1313,7 +1438,6 @@
         const podeCriarMaster = (isMasterShortcut && senha === LOGIN_MASTER_PASS) || (emailFinal === EMAIL_MESTRE_LEGADO);
         if (podeCriarMaster && (err.code === "auth/user-not-found" || err.code === "auth/invalid-credential")) {
           try {
-            // Apenas cria no Auth; o perfil no Firestore é criado em um único lugar no onAuthStateChanged
             await createUserWithEmailAndPassword(auth, emailFinal, senha);
           } catch (createErr) {
             mostrarErroAuthFixo(traduzirErroAuth(createErr));
@@ -1380,9 +1504,10 @@
       if (unsubPontos) { unsubPontos(); unsubPontos = null; }
       if (unsubBonus) { unsubBonus(); unsubBonus = null; }
       if (unsubConfig) { unsubConfig(); unsubConfig = null; }
+      if (unsubCuponsInv) { unsubCuponsInv(); unsubCuponsInv = null; }
     }
 
-    // MONITORAMENTO DE SESSÃO (ROBUSTO E SEM TELA PRETA)
+    // MONITORAMENTO DE SESSÃO
     onAuthStateChanged(auth, async (user) => {
       usuarioAtual = user;
       limparListeners();
@@ -1403,7 +1528,6 @@
       const isMestre = emailLower === LOGIN_MASTER_EMAIL || emailLower === EMAIL_MESTRE_LEGADO;
 
       try {
-        // Aguarda um instante se o formulário de cadastro acabou de criar a conta
         if (cadastroEmAndamento) {
           await new Promise(r => setTimeout(r, 700));
         }
@@ -1467,7 +1591,7 @@
       }
     });
 
-    // LISTENERS EM TEMPO REAL COM TRATAMENTO DE ERRO
+    // LISTENERS EM TEMPO REAL
     function iniciarListenersDados() {
       const tratarErroColecao = (nome) => (err) => {
         if (err?.code === "permission-denied") {
@@ -1530,6 +1654,20 @@
         },
         tratarErroColecao("turno21_bonus")
       );
+
+      if (unsubCuponsInv) unsubCuponsInv();
+      unsubCuponsInv = onSnapshot(
+        collection(db, "turno21_cupons_invalidados"),
+        (snap) => {
+          const mapa = {};
+          snap.docs.forEach(d => {
+            mapa[d.id] = { codigo: d.id, ...d.data() };
+          });
+          mapaCuponsInvalidados = mapa;
+          atualizarTudo();
+        },
+        tratarErroColecao("turno21_cupons_invalidados")
+      );
     }
 
     function atualizarTudo() {
@@ -1539,6 +1677,7 @@
       renderizarMeusCupons();
       renderizarSorteioUrna();
       window.renderizarAuditoria();
+      window.renderizarGestaoCuponsAdmin();
       renderizarCRMAdmin();
       renderizarEfetivo();
     }
@@ -1563,7 +1702,7 @@
     };
 
     window.mudarAbaAdmin = (aba) => {
-      ["auditoria", "crm", "config", "efetivo"].forEach(a => {
+      ["auditoria", "cupons", "crm", "config", "efetivo"].forEach(a => {
         document.getElementById(`adm-box-${a}`).classList.toggle("hidden", a !== aba);
         const btn = document.getElementById(`adm-tab-${a}`);
         btn.className = a === aba
@@ -1621,6 +1760,7 @@
 
         const calcLive = calcularMinutosValidosNoTurno(pontoAtivo.inicioMs, Date.now(), Boolean(pontoAtivo.modoTeste));
         const ptsLive = (calcLive.minutosValidos / 120) * 10;
+        document.getElementById("ativo-trabalhado-live").textContent = formatarMinutos(calcLive.minutosTrabalhados);
         document.getElementById("ativo-tempo-live").textContent = formatarMinutos(calcLive.minutosValidos);
         document.getElementById("ativo-pontos-live").textContent = `${formatarDecimalBR(ptsLive)} pts`;
 
@@ -1629,13 +1769,16 @@
           const faltam = MINIMO_DIARIO_MIN - calcLive.minutosValidos;
           avisoMin.textContent = `⏳ Faltam ${faltam} min válidos para atingir o mínimo diário de 45 min e gerar cupons.`;
           avisoMin.className = "text-[11px] text-amber-300 font-semibold";
+        } else if (calcLive.atingiuTeto) {
+          avisoMin.textContent = `🏆 Teto máximo de 2h 25m para cupons atingido (12,08 pts). Suas horas trabalhadas continuam contando normalmente!`;
+          avisoMin.className = "text-[11px] text-sky-300 font-semibold";
         } else {
-          avisoMin.textContent = `✅ Mínimo de 45 min atingido! Ao finalizar com o print sem farda, seus pontos já geram cupons válidos.`;
+          avisoMin.textContent = `✅ Mínimo de 45 min atingido! Ao finalizar com o print sem farda, seus pontos já geram cupons válidos (teto 2h 25m).`;
           avisoMin.className = "text-[11px] text-emerald-300 font-semibold";
         }
         statusJanela.textContent = pontoAtivo.modoTeste
-          ? "🧪 Turno aberto em Modo Teste (sem restrição de horário)"
-          : "Janela contabilizada: 20h50 às 23h15 (Horário de Brasília)";
+          ? "🧪 Turno aberto em Modo Teste (teto de 2h 25m mantido para cupons)"
+          : "Janela contabilizada: 20h50 às 23h15 • Teto para cupons: 2h 25m";
         return;
       }
 
@@ -1649,8 +1792,8 @@
         btnIniciar.disabled = false;
         btnIniciar.className = "w-full py-4 rounded-xl font-extrabold text-sm sm:text-base bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg transition flex items-center justify-center gap-2 cursor-pointer";
         statusJanela.innerHTML = modoTeste && !dentroJanela
-          ? `<span class="text-fuchsia-300 font-bold">🧪 Modo Teste Ativo — Entrada liberada fora das 20h50–23h15</span>`
-          : `<span class="text-emerald-400 font-bold">🟢 Janela do Turno ABERTA (20h50 às 23h15 BRT)</span>`;
+          ? `<span class="text-fuchsia-300 font-bold">🧪 Modo Teste Ativo — Entrada liberada (teto de 2h 25m para cupons)</span>`
+          : `<span class="text-emerald-400 font-bold">🟢 Janela do Turno ABERTA (20h50 às 23h15 BRT • Teto 2h 25m)</span>`;
       } else {
         btnIniciar.disabled = true;
         btnIniciar.className = "w-full py-4 rounded-xl font-extrabold text-sm bg-slate-800/80 text-slate-500 border border-slate-700/60 cursor-not-allowed";
@@ -1684,6 +1827,7 @@
           inicioFormatado: agora.formatado,
           fimMs: null,
           fimFormatado: null,
+          minutosTrabalhados: 0,
           minutosValidos: 0,
           pontosGerados: 0,
           mesmoDia: false,
@@ -1781,6 +1925,7 @@
           fimFormatado: agora.formatado,
           dataFimIso: agora.dataIso,
           mesmoDia: calc.mesmoDia,
+          minutosTrabalhados: calc.minutosTrabalhados,
           minutosValidos: calc.minutosValidos,
           pontosGerados,
           printBase64: printComprimidoAtual,
@@ -1795,7 +1940,10 @@
         document.getElementById("label-arquivo-print").textContent = "Toque para selecionar o print da galeria";
 
         if (elegivel) {
-          mostrarAlerta(`Turno encerrado! +${formatarDecimalBR(pontosGerados)} pontos somados (${calc.minutosValidos} min válidos). Cupons atualizados como VÁLIDOS!`, "sucesso");
+          const msgTeto = calc.minutosTrabalhados > MAX_MINUTOS_CUPOM
+            ? ` (Trabalhado: ${formatarMinutos(calc.minutosTrabalhados)} • Teto cupom: 2h 25m)`
+            : ` (${formatarMinutos(calc.minutosValidos)} válidos)`;
+          mostrarAlerta(`Turno encerrado! +${formatarDecimalBR(pontosGerados)} pontos somados${msgTeto}. Cupons atualizados como VÁLIDOS!`, "sucesso");
         } else {
           mostrarAlerta(`Turno encerrado sem cupons: ${calc.motivoInelegivel}.`, "info");
         }
@@ -1816,6 +1964,7 @@
           fimFormatado: agora.formatado,
           dataFimIso: agora.dataIso,
           mesmoDia: false,
+          minutosTrabalhados: 0,
           minutosValidos: 0,
           pontosGerados: 0,
           statusPonto: "fechado",
@@ -1856,7 +2005,7 @@
     function renderizarMeusCupons() {
       if (!usuarioAtual) return;
       const meu = estadoUrna.porUsuario[usuarioAtual.uid] || {
-        minValidos: 0, cuponsTurno: 0, cuponsCRM: 0, totalCupons: 0, restoMinutos: 0, fracao: 0, bilhetes: []
+        minValidos: 0, cuponsTurno: 0, cuponsCRM: 0, cuponsInvalidados: 0, totalCupons: 0, restoMinutos: 0, fracao: 0, bilhetes: []
       };
       const chance = estadoUrna.totalCupons > 0 ? ((meu.totalCupons / estadoUrna.totalCupons) * 100) : 0;
       const faltamMin = MINUTOS_POR_CUPOM - meu.restoMinutos;
@@ -1866,9 +2015,12 @@
       document.getElementById("kpi-meus-turno").textContent = meu.cuponsTurno;
       document.getElementById("kpi-meus-minutos").textContent = `${meu.minValidos} min válidos acumulados`;
       document.getElementById("kpi-meus-crm").textContent = meu.cuponsCRM;
+      document.getElementById("kpi-meus-invalidados-ind").textContent = meu.cuponsInvalidados > 0
+        ? `${meu.cuponsInvalidados} cupom(ns) invalidado(s)`
+        : "Emitidos pelo Delegado";
       document.getElementById("kpi-minha-fracao").textContent = formatarDecimalBR(meu.fracao);
       document.getElementById("kpi-falta-minutos").textContent = `Faltam ${faltamMin} min p/ +1 cupom`;
-      document.getElementById("badge-contagem-bilhetes").textContent = `${meu.bilhetes.length} bilhetes válidos`;
+      document.getElementById("badge-contagem-bilhetes").textContent = `${meu.totalCupons} bilhetes válidos`;
 
       const meusCRMs = todosBonusCRM.filter(b => b.uid === usuarioAtual.uid);
       const boxCRM = document.getElementById("lista-meus-crm");
@@ -1894,20 +2046,25 @@
 
       const gridBilhetes = document.getElementById("grid-meus-bilhetes");
       if (meu.bilhetes.length === 0) {
-        gridBilhetes.innerHTML = `<p class="col-span-full text-xs text-slate-500 text-center py-6">Você ainda não possui bilhetes válidos na urna. Complete um turno de 45 min+ ou participe dos CRMs!</p>`;
+        gridBilhetes.innerHTML = `<p class="col-span-full text-xs text-slate-500 text-center py-6">Você ainda não possui bilhetes gerados. Complete um turno de 45 min+ ou participe dos CRMs!</p>`;
       } else {
-        gridBilhetes.innerHTML = [...meu.bilhetes].reverse().map(b => `
-          <div class="glass-soft rounded-xl p-3 space-y-1 border-l-4 ${b.tipo === "CRM" ? "border-l-amber-400" : "border-l-emerald-400"}">
-            <div class="flex items-center justify-between">
-              <span class="font-mono font-black text-xs text-white">${esc(b.codigo)}</span>
-              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded ${b.tipo === "CRM" ? "bg-amber-500/20 text-amber-300" : "bg-emerald-500/20 text-emerald-300"}">
-                ${b.tipo}
-              </span>
+        gridBilhetes.innerHTML = [...meu.bilhetes].reverse().map(b => {
+          const isInv = b.status === "INVALIDADO";
+          return `
+            <div class="glass-soft rounded-xl p-3 space-y-1 border-l-4 ${isInv ? "border-l-red-500 opacity-65 bg-red-950/20" : (b.tipo === "CRM" ? "border-l-amber-400" : "border-l-emerald-400")}">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-mono font-black text-xs ${isInv ? "text-red-300 line-through" : "text-white"}">${esc(b.codigo)}</span>
+                ${isInv
+                  ? `<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-red-500/25 text-red-300">INVALIDADO</span>`
+                  : `<span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded ${b.tipo === "CRM" ? "bg-amber-500/20 text-amber-300" : "bg-emerald-500/20 text-emerald-300"}">${b.tipo}</span>`}
+              </div>
+              <p class="text-[11px] text-slate-300 truncate" title="${esc(b.motivo)}">${esc(b.motivo)}</p>
+              ${isInv
+                ? `<p class="text-[10px] text-red-300 truncate" title="${esc(b.motivoInvalidacao)}">Motivo: ${esc(b.motivoInvalidacao)}</p>`
+                : `<p class="text-[10px] text-slate-500 font-mono">${esc(b.data)}</p>`}
             </div>
-            <p class="text-[11px] text-slate-300 truncate" title="${esc(b.motivo)}">${esc(b.motivo)}</p>
-            <p class="text-[10px] text-slate-500 font-mono">${esc(b.data)}</p>
-          </div>
-        `).join("");
+          `;
+        }).join("");
       }
 
       const meusPontos = todosPontos.filter(p => p.uid === usuarioAtual.uid);
@@ -1915,25 +2072,33 @@
       if (meusPontos.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-500">Nenhum turno registrado ainda.</td></tr>`;
       } else {
-        tbody.innerHTML = meusPontos.map(p => `
-          <tr>
-            <td class="py-3 px-2 font-mono font-semibold text-slate-200">${esc(p.dataBr || "-")}</td>
-            <td class="py-3 px-2 text-[11px]">
-              <div>🟢 ${esc((p.inicioFormatado || "").split(" às ")[1] || p.inicioFormatado || "-")}</div>
-              <div>🔴 ${p.fimFormatado ? esc(p.fimFormatado.split(" às ")[1] || p.fimFormatado) : '<span class="text-emerald-400 font-bold">Em serviço</span>'}</div>
-            </td>
-            <td class="py-3 px-2 font-mono font-bold">${p.statusPonto === "aberto" ? "Ativo" : formatarMinutos(p.minutosValidos)}</td>
-            <td class="py-3 px-2 font-mono font-bold ${p.statusValidacao === "validado" ? "text-amber-400" : "text-slate-500 line-through"}">
-              ${formatarDecimalBR(p.pontosGerados)} pts
-            </td>
-            <td class="py-3 px-2">${renderBadgeStatusPonto(p)}</td>
-            <td class="py-3 px-2 text-right">
-              ${p.printBase64
-                ? `<button onclick="window.abrirModalPrint('${p.id}', false)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold cursor-pointer">🖼️ Ver</button>`
-                : `<span class="text-slate-600">—</span>`}
-            </td>
-          </tr>
-        `).join("");
+        tbody.innerHTML = meusPontos.map(p => {
+          const t = obterDadosTempoRegistro(p);
+          return `
+            <tr>
+              <td class="py-3 px-2 font-mono font-semibold text-slate-200">${esc(p.dataBr || "-")}</td>
+              <td class="py-3 px-2 text-[11px]">
+                <div>🟢 ${esc((p.inicioFormatado || "").split(" às ")[1] || p.inicioFormatado || "-")}</div>
+                <div>🔴 ${p.fimFormatado ? esc(p.fimFormatado.split(" às ")[1] || p.fimFormatado) : '<span class="text-emerald-400 font-bold">Em serviço</span>'}</div>
+              </td>
+              <td class="py-3 px-2 font-mono">
+                ${p.statusPonto === "aberto"
+                  ? `<span class="font-bold text-emerald-400">Ativo</span>`
+                  : `<div class="font-bold text-white">${formatarMinutos(t.minTrab)}</div>
+                     ${t.extrapolou ? `<div class="text-[10px] text-amber-300">Cupom: ${formatarMinutos(t.minCupom)} (teto)</div>` : `<div class="text-[10px] text-slate-400">Cupom: ${formatarMinutos(t.minCupom)}</div>`}`}
+              </td>
+              <td class="py-3 px-2 font-mono font-bold ${p.statusValidacao === "validado" ? "text-amber-400" : "text-slate-500 line-through"}">
+                ${formatarDecimalBR(t.pts)} pts
+              </td>
+              <td class="py-3 px-2">${renderBadgeStatusPonto(p)}</td>
+              <td class="py-3 px-2 text-right">
+                ${p.printBase64
+                  ? `<button onclick="window.abrirModalPrint('${p.id}', false)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold cursor-pointer">🖼️ Ver</button>`
+                  : `<span class="text-slate-600">—</span>`}
+              </td>
+            </tr>
+          `;
+        }).join("");
       }
     }
 
@@ -2235,7 +2400,198 @@
       animar();
     }
 
-    // PAINEL DELEGADO
+    // ===============================================================
+    // PAINEL DELEGADO: GESTÃO INDIVIDUAL / EM LOTE DE CUPONS
+    // ===============================================================
+    function obterCuponsFiltradosAdmin() {
+      const uidAgente = document.getElementById("filtro-agente-cupons-adm")?.value || "TODOS";
+      const status = document.getElementById("filtro-status-cupons-adm")?.value || "TODOS";
+      const busca = (document.getElementById("filtro-busca-cupons-adm")?.value || "").trim().toLowerCase();
+
+      return [...estadoUrna.todosBilhetes]
+        .reverse()
+        .filter(b => {
+          const matchAgente = uidAgente === "TODOS" || b.uid === uidAgente;
+          const matchStatus = status === "TODOS" || b.status === status;
+          const matchBusca = !busca || b.codigo.toLowerCase().includes(busca) || b.nick.toLowerCase().includes(busca) || b.motivo.toLowerCase().includes(busca);
+          return matchAgente && matchStatus && matchBusca;
+        });
+    }
+
+    function atualizarBotoesSelecaoCupons() {
+      const qtd = cuponsSelecionados.size;
+      const span = document.getElementById("count-cupons-selecionados");
+      const btnInv = document.getElementById("btn-inv-selecionados");
+      const btnRev = document.getElementById("btn-rev-selecionados");
+      if (span) span.textContent = qtd;
+      if (btnInv) btnInv.disabled = qtd === 0;
+      if (btnRev) btnRev.disabled = qtd === 0;
+    }
+
+    window.renderizarGestaoCuponsAdmin = () => {
+      const selectAgente = document.getElementById("filtro-agente-cupons-adm");
+      const tbody = document.getElementById("tabela-cupons-admin");
+      if (!selectAgente || !tbody) return;
+
+      // Atualiza dropdown de agentes preservando seleção atual
+      const valAtual = selectAgente.value || "TODOS";
+      const agentesComCupons = Object.values(estadoUrna.porUsuario)
+        .filter(u => u.bilhetes.length > 0)
+        .sort((a, b) => a.nick.localeCompare(b.nick));
+
+      selectAgente.innerHTML = `<option value="TODOS">Todos os Agentes (${estadoUrna.todosBilhetes.length} cupons)</option>` +
+        agentesComCupons.map(u =>
+          `<option value="${esc(u.uid)}">${esc(u.nick)} — ${u.totalCupons} válidos${u.cuponsInvalidados > 0 ? ` / ${u.cuponsInvalidados} inv.` : ""}</option>`
+        ).join("");
+      if (valAtual !== "TODOS" && agentesComCupons.some(u => u.uid === valAtual)) {
+        selectAgente.value = valAtual;
+      }
+
+      const filtrados = obterCuponsFiltradosAdmin();
+      const validosCount = filtrados.filter(b => b.status === "VALIDO").length;
+      const invCount = filtrados.length - validosCount;
+      document.getElementById("resumo-filtro-cupons").textContent =
+        `${filtrados.length} cupom(ns) na lista • ${validosCount} válido(s) • ${invCount} invalidado(s)`;
+
+      const checkAll = document.getElementById("check-todos-cupons");
+      if (checkAll) {
+        checkAll.checked = filtrados.length > 0 && filtrados.every(b => cuponsSelecionados.has(b.codigo));
+      }
+
+      if (filtrados.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-500">Nenhum cupom encontrado para este filtro.</td></tr>`;
+        atualizarBotoesSelecaoCupons();
+        return;
+      }
+
+      tbody.innerHTML = filtrados.map(b => {
+        const isInv = b.status === "INVALIDADO";
+        const marcado = cuponsSelecionados.has(b.codigo);
+        return `
+          <tr class="${isInv ? "bg-red-950/15" : ""}">
+            <td class="py-2.5 px-2">
+              <input type="checkbox" ${marcado ? "checked" : ""} onchange="window.alternarSelecaoCupom('${esc(b.codigo)}', this.checked)"
+                class="w-4 h-4 accent-amber-500 rounded cursor-pointer" />
+            </td>
+            <td class="py-2.5 px-2 font-mono font-black ${isInv ? "text-red-400 line-through" : "text-amber-400"}">
+              ${esc(b.codigo)}
+            </td>
+            <td class="py-2.5 px-2 font-bold text-white">${esc(b.nick)}</td>
+            <td class="py-2.5 px-2">
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold uppercase mr-1 ${b.tipo === "CRM" ? "bg-amber-500/20 text-amber-300" : "bg-sky-500/20 text-sky-300"}">${b.tipo}</span>
+              <span class="text-slate-300">${esc(b.motivo)}</span>
+              ${isInv ? `<span class="block text-[10px] text-red-300/90 mt-0.5">Motivo inv.: ${esc(b.motivoInvalidacao)}</span>` : ""}
+            </td>
+            <td class="py-2.5 px-2 font-mono text-[11px] text-slate-400">${esc(b.data || "-")}</td>
+            <td class="py-2.5 px-2">
+              ${isInv
+                ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-500/20 text-red-300">❌ Invalidado</span>`
+                : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">✅ Válido</span>`}
+            </td>
+            <td class="py-2.5 px-2 text-right whitespace-nowrap">
+              ${isInv
+                ? `<button onclick="window.alterarStatusCupomIndividual('${esc(b.codigo)}', 'VALIDO')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">✅ Revalidar</button>`
+                : `<button onclick="window.alterarStatusCupomIndividual('${esc(b.codigo)}', 'INVALIDADO')" class="px-2.5 py-1 rounded-lg bg-red-600/85 hover:bg-red-500 text-white font-bold cursor-pointer">❌ Invalidar</button>`}
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      atualizarBotoesSelecaoCupons();
+    };
+
+    window.alternarSelecaoCupom = (codigo, checked) => {
+      if (checked) cuponsSelecionados.add(codigo);
+      else cuponsSelecionados.delete(codigo);
+      atualizarBotoesSelecaoCupons();
+    };
+
+    window.alternarTodosCuponsVisiveis = (checked) => {
+      const filtrados = obterCuponsFiltradosAdmin();
+      filtrados.forEach(b => {
+        if (checked) cuponsSelecionados.add(b.codigo);
+        else cuponsSelecionados.delete(b.codigo);
+      });
+      window.renderizarGestaoCuponsAdmin();
+    };
+
+    async function aplicarStatusEmLoteCupons(listaBilhetes, novoStatus) {
+      if (!isDelegado() || listaBilhetes.length === 0) return;
+      const motivo = (document.getElementById("input-motivo-inv-cupom")?.value || "").trim() || "Invalidado pelo Delegado";
+      const agora = obterPartesBrasilia();
+
+      try {
+        if (novoStatus === "INVALIDADO") {
+          await Promise.all(listaBilhetes.map(b =>
+            setDoc(doc(db, "turno21_cupons_invalidados", b.codigo), {
+              codigo: b.codigo,
+              uid: b.uid,
+              nick: b.nick,
+              motivo,
+              por: perfilAtual.nick,
+              em: agora.formatado,
+              criadoEm: Date.now()
+            })
+          ));
+          mostrarAlerta(`${listaBilhetes.length} cupom(ns) invalidado(s) e removido(s) da urna!`, "info");
+        } else {
+          await Promise.all(listaBilhetes.map(b =>
+            deleteDoc(doc(db, "turno21_cupons_invalidados", b.codigo))
+          ));
+          mostrarAlerta(`${listaBilhetes.length} cupom(ns) revalidado(s) e restaurado(s) na urna!`, "sucesso");
+        }
+        cuponsSelecionados.clear();
+      } catch (err) {
+        mostrarAlerta("Erro ao atualizar cupons: " + err.message, "erro");
+      }
+    }
+
+    window.alterarStatusCupomIndividual = async (codigo, novoStatus) => {
+      const bilhete = estadoUrna.todosBilhetes.find(b => b.codigo === codigo);
+      if (!bilhete) return;
+      await aplicarStatusEmLoteCupons([bilhete], novoStatus);
+    };
+
+    window.invalidarSelecionados = async () => {
+      const alvos = estadoUrna.todosBilhetes.filter(b => cuponsSelecionados.has(b.codigo) && b.status === "VALIDO");
+      if (alvos.length === 0) {
+        mostrarAlerta("Nenhum cupom válido selecionado para invalidar.", "info");
+        return;
+      }
+      if (!confirm(`Deseja invalidar os ${alvos.length} cupom(ns) selecionado(s)? Eles sairão da urna imediatamente.`)) return;
+      await aplicarStatusEmLoteCupons(alvos, "INVALIDADO");
+    };
+
+    window.revalidarSelecionados = async () => {
+      const alvos = estadoUrna.todosBilhetes.filter(b => cuponsSelecionados.has(b.codigo) && b.status === "INVALIDADO");
+      if (alvos.length === 0) {
+        mostrarAlerta("Nenhum cupom invalidado selecionado para revalidar.", "info");
+        return;
+      }
+      await aplicarStatusEmLoteCupons(alvos, "VALIDO");
+    };
+
+    window.invalidarTodosFiltrados = async () => {
+      const alvos = obterCuponsFiltradosAdmin().filter(b => b.status === "VALIDO");
+      if (alvos.length === 0) {
+        mostrarAlerta("Não há cupons válidos na lista atual para invalidar.", "info");
+        return;
+      }
+      if (!confirm(`Tem certeza que deseja invalidar TODOS os ${alvos.length} cupom(ns) válidos exibidos neste filtro?`)) return;
+      await aplicarStatusEmLoteCupons(alvos, "INVALIDADO");
+    };
+
+    window.revalidarTodosFiltrados = async () => {
+      const alvos = obterCuponsFiltradosAdmin().filter(b => b.status === "INVALIDADO");
+      if (alvos.length === 0) {
+        mostrarAlerta("Não há cupons invalidados na lista atual para revalidar.", "info");
+        return;
+      }
+      if (!confirm(`Deseja revalidar TODOS os ${alvos.length} cupom(ns) invalidados exibidos neste filtro?`)) return;
+      await aplicarStatusEmLoteCupons(alvos, "VALIDO");
+    };
+
+    // PAINEL DELEGADO: AUDITORIA DE TURNOS & PRINTS
     window.renderizarAuditoria = () => {
       const tbody = document.getElementById("tabela-auditoria");
       if (!tbody) return;
@@ -2254,47 +2610,56 @@
         return;
       }
 
-      tbody.innerHTML = filtrados.map(p => `
-        <tr>
-          <td class="py-3 px-2">
-            <strong class="text-white block">${esc(p.nick)}</strong>
-            <span class="text-[10px] text-slate-400">${esc(p.cargo || "Agente")}${p.modoTeste ? " • 🧪 Teste" : ""}</span>
-          </td>
-          <td class="py-3 px-2 text-[11px] font-mono">
-            <div class="text-slate-300 font-bold">${esc(p.dataBr || "-")}</div>
-            <div class="text-emerald-300">🟢 ${esc((p.inicioFormatado || "").split(" às ")[1] || "-")}</div>
-            <div class="text-red-300">🔴 ${p.fimFormatado ? esc(p.fimFormatado.split(" às ")[1] || p.fimFormatado) : "Em aberto"}</div>
-          </td>
-          <td class="py-3 px-2 font-mono font-bold">${p.statusPonto === "aberto" ? "Ativo" : formatarMinutos(p.minutosValidos)}</td>
-          <td class="py-3 px-2 font-mono font-bold ${p.statusValidacao === "validado" ? "text-amber-400" : "text-slate-500 line-through"}">
-            ${formatarDecimalBR(p.pontosGerados)}
-          </td>
-          <td class="py-3 px-2">
-            ${p.printBase64
-              ? `<button onclick="window.abrirModalPrint('${p.id}', true)" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-500/40 font-bold cursor-pointer">🔍 Ver Print</button>`
-              : `<span class="text-[11px] text-slate-500">Sem print</span>`}
-          </td>
-          <td class="py-3 px-2">${renderBadgeStatusPonto(p)}</td>
-          <td class="py-3 px-2 text-right whitespace-nowrap space-x-1">
-            ${p.statusPonto === "fechado" && p.mesmoDia && (p.minutosValidos || 0) >= MINIMO_DIARIO_MIN ? (
-              p.statusValidacao === "validado"
-                ? `<button onclick="window.abrirModalPrint('${p.id}', true)" class="px-2.5 py-1 rounded-lg bg-red-600/80 hover:bg-red-500 text-white font-bold cursor-pointer">❌ Invalidar</button>`
-                : `<button onclick="window.alterarStatusPonto('${p.id}', 'validado', '')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">✅ Revalidar</button>`
-            ) : ""}
-            <button onclick="window.excluirPonto('${p.id}')" title="Excluir registro" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-red-900/60 text-slate-400 hover:text-red-200 cursor-pointer">🗑️</button>
-          </td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = filtrados.map(p => {
+        const t = obterDadosTempoRegistro(p);
+        return `
+          <tr>
+            <td class="py-3 px-2">
+              <strong class="text-white block">${esc(p.nick)}</strong>
+              <span class="text-[10px] text-slate-400">${esc(p.cargo || "Agente")}${p.modoTeste ? " • 🧪 Teste" : ""}</span>
+            </td>
+            <td class="py-3 px-2 text-[11px] font-mono">
+              <div class="text-slate-300 font-bold">${esc(p.dataBr || "-")}</div>
+              <div class="text-emerald-300">🟢 ${esc((p.inicioFormatado || "").split(" às ")[1] || "-")}</div>
+              <div class="text-red-300">🔴 ${p.fimFormatado ? esc(p.fimFormatado.split(" às ")[1] || p.fimFormatado) : "Em aberto"}</div>
+            </td>
+            <td class="py-3 px-2 font-mono">
+              ${p.statusPonto === "aberto"
+                ? `<span class="font-bold text-emerald-400">Ativo</span>`
+                : `<div class="font-bold text-white">${formatarMinutos(t.minTrab)}</div>
+                   ${t.extrapolou ? `<div class="text-[10px] text-amber-300">Cupom: ${formatarMinutos(t.minCupom)} (teto)</div>` : `<div class="text-[10px] text-slate-400">Cupom: ${formatarMinutos(t.minCupom)}</div>`}`}
+            </td>
+            <td class="py-3 px-2 font-mono font-bold ${p.statusValidacao === "validado" ? "text-amber-400" : "text-slate-500 line-through"}">
+              ${formatarDecimalBR(t.pts)}
+            </td>
+            <td class="py-3 px-2">
+              ${p.printBase64
+                ? `<button onclick="window.abrirModalPrint('${p.id}', true)" class="px-2.5 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-500/40 font-bold cursor-pointer">🔍 Ver Print</button>`
+                : `<span class="text-[11px] text-slate-500">Sem print</span>`}
+            </td>
+            <td class="py-3 px-2">${renderBadgeStatusPonto(p)}</td>
+            <td class="py-3 px-2 text-right whitespace-nowrap space-x-1">
+              ${p.statusPonto === "fechado" && p.mesmoDia && t.minCupom >= MINIMO_DIARIO_MIN ? (
+                p.statusValidacao === "validado"
+                  ? `<button onclick="window.abrirModalPrint('${p.id}', true)" class="px-2.5 py-1 rounded-lg bg-red-600/80 hover:bg-red-500 text-white font-bold cursor-pointer">❌ Invalidar</button>`
+                  : `<button onclick="window.alterarStatusPonto('${p.id}', 'validado', '')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">✅ Revalidar</button>`
+              ) : ""}
+              <button onclick="window.excluirPonto('${p.id}')" title="Excluir registro" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-red-900/60 text-slate-400 hover:text-red-200 cursor-pointer">🗑️</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
     };
 
     window.abrirModalPrint = (idPonto, comAcoesAdmin = false) => {
       const p = todosPontos.find(item => item.id === idPonto);
       if (!p) return;
       pontoModalAtualId = idPonto;
+      const t = obterDadosTempoRegistro(p);
 
       document.getElementById("modal-print-titulo").textContent = `Print de Saída • ${p.nick}`;
       document.getElementById("modal-print-subtitulo").textContent =
-        `Entrada: ${p.inicioFormatado || "-"} | Saída: ${p.fimFormatado || "-"} | Tempo válido: ${formatarMinutos(p.minutosValidos)} (${formatarDecimalBR(p.pontosGerados)} pts)`;
+        `Entrada: ${p.inicioFormatado || "-"} | Saída: ${p.fimFormatado || "-"} | Trabalhado: ${formatarMinutos(t.minTrab)} | Cupom: ${formatarMinutos(t.minCupom)} (${formatarDecimalBR(t.pts)} pts)`;
 
       const img = document.getElementById("modal-print-img");
       const vazio = document.getElementById("modal-print-vazio");
@@ -2509,7 +2874,7 @@
         }, { merge: true });
         mostrarAlerta(
           novoEstado
-            ? "🧪 Modo Teste ATIVADO! Você já pode iniciar e finalizar turno fora das 20h50–23h15."
+            ? "🧪 Modo Teste ATIVADO! Ponto liberado fora do horário (respeitando o teto de 2h 25m para cupons)."
             : "🔒 Modo Teste DESATIVADO! Trava oficial de 20h50–23h15 restaurada.",
           "info"
         );
@@ -2524,7 +2889,8 @@
       const fimMs = Date.now();
       const inicioMs = fimMs - minutos * 60000;
       const pIni = obterPartesBrasilia(new Date(inicioMs));
-      const pontosGerados = Number(((minutos / 120) * 10).toFixed(4));
+      const minCupom = Math.min(MAX_MINUTOS_CUPOM, minutos);
+      const pontosGerados = Number(((minCupom / 120) * 10).toFixed(4));
 
       try {
         await addDoc(collection(db, "turno21_pontos"), {
@@ -2539,7 +2905,8 @@
           fimMs,
           fimFormatado: agora.formatado,
           mesmoDia: true,
-          minutosValidos: minutos,
+          minutosTrabalhados: minutos,
+          minutosValidos: minCupom,
           pontosGerados,
           printBase64: null,
           statusPonto: "fechado",
@@ -2548,7 +2915,7 @@
           auditadoPor: "Simulador Teste",
           modoTeste: true
         });
-        mostrarAlerta(`🧪 Turno simulado de ${minutos} min (+${formatarDecimalBR(pontosGerados)} pts) criado! Confira seus cupons e a urna.`, "sucesso");
+        mostrarAlerta(`🧪 Turno simulado de ${formatarMinutos(minutos)} (Cupom: ${formatarMinutos(minCupom)} = +${formatarDecimalBR(pontosGerados)} pts) criado!`, "sucesso");
       } catch (err) {
         mostrarAlerta("Erro ao simular turno: " + err.message, "erro");
       }
